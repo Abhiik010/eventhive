@@ -178,9 +178,14 @@ export function RegisterPage() {
 
     setLoading(true);
     try {
-      await authApi.sendOtp(parsed.value);
+      const res = await authApi.sendOtp(parsed.value);
       setOtpSent(true);
-      toast.success('OTP generated. Check your backend PowerShell window.');
+      if (res?.dev_otp) {
+        setOtpCode(String(res.dev_otp));
+        toast.success(`Demo OTP: ${res.dev_otp}`);
+      } else {
+        toast.success('OTP generated. Check backend logs.');
+      }
     } catch (err) {
       setErrorMsg(err?.message || 'Could not send registration OTP.');
     } finally {
@@ -193,7 +198,7 @@ export function RegisterPage() {
     setErrorMsg('');
     const cleanOtp = String(otpCode || '').trim();
     if (!cleanOtp) {
-      setErrorMsg('Enter the 6-digit OTP printed in PowerShell.');
+      setErrorMsg('Enter the 6-digit OTP.');
       return;
     }
 
@@ -229,7 +234,7 @@ export function RegisterPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-white">Create an account</h1>
           <p className="mt-1 text-sm text-slate-400">
-            Enter your details, verify the OTP from PowerShell, then sign in on Login
+            Enter your details, verify the OTP, then sign in on Login
           </p>
         </div>
 
@@ -302,7 +307,7 @@ export function RegisterPage() {
           <form onSubmit={handleVerifyAndRegister} className="space-y-4">
             <div>
               <label className="block font-mono text-xs uppercase text-slate-400 mb-1.5">
-                Enter 6-Digit OTP From PowerShell
+                Enter 6-Digit OTP
               </label>
               <div className="relative">
                 <KeyRound className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-amber-400" />
@@ -344,3 +349,4 @@ export function RegisterPage() {
     </div>
   );
 }
+
