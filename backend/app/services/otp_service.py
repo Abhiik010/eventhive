@@ -42,7 +42,7 @@ class OtpAuthService:
         _OTP_STORE[target] = (code, now + timedelta(minutes=5))
         print(f"[OTP] Target={target} Code={code}", flush=True)
         logger.info("[OTP] Target=%s Code=%s", target, code)
-        return target, 300, "powershell_console", None
+        return target, 300, "dev_preview", code
 
     def verify_otp(self, identifier: str, otp: str, name: str | None = None) -> tuple[User, str, int]:
         now = self._clock.now()
