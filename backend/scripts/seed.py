@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+﻿from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import os
 import sys
@@ -24,7 +24,7 @@ def seed() -> None:
     with SessionLocal() as db:
         for name, email, password, role in [
             ("EventHive Admin", settings.admin_email, settings.admin_password, Role.ADMIN),
-            ("Rahul Sharma", "demo@eventhive.dev", "Demo@12345", Role.USER),
+            ("Abhishek Kanojia", "demo@eventhive.dev", "Demo@12345", Role.USER),
         ]:
             norm = email.strip().lower()
             if db.scalar(select(User).where(User.email == norm)) is None:
@@ -54,3 +54,4 @@ def seed() -> None:
 
 if __name__ == "__main__":
     seed()
+

@@ -104,7 +104,7 @@ export function LoginPage() {
                 required
                 value={userId}
                 onChange={(e) => setUserId(e.target.value)}
-                placeholder="rahul.nai0103@gmail.com or 9580586781"
+                placeholder="abhishekkanojia029@gmail.com or 9876543210"
                 className="w-full rounded-xl border border-white/15 bg-[#090C14] py-2.5 pl-10 pr-3 font-mono text-sm text-white"
               />
             </div>
@@ -264,7 +264,7 @@ export function RegisterPage() {
                 required
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                placeholder="9580586781 or rahul.nai0103@gmail.com"
+                placeholder="9876543210 or abhishekkanojia029@gmail.com"
                 className="w-full rounded-xl border border-white/15 bg-[#090C14] py-2.5 px-3 font-mono text-sm text-white"
               />
             </div>
